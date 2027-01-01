@@ -37,19 +37,24 @@ def move_to_processed(path):
     processed_dir.mkdir(parents=True, exist_ok=True)
     path.replace(processed_dir / path.name)
 
-report = load_report(report_path)
+def main():
 
-files = sorted(data_dir.glob("*.jsonl"))
+    report = load_report(report_path)
+
+    files = sorted(data_dir.glob("*.jsonl"))
 
 
-if not files:
-    print("Нових файлів немає")
-else:
-    for orders_path in files:
-        summary = summarize_file(orders_path)
-        date = orders_path.stem.split("_")[-1]
-        report[date] = summary
-        print(f"Date: {date}, orders_cnt: {summary['orders_cnt']}, total_amount: {summary['total_amount']:.2f}")
-    save_report(report, report_path)
-    for orders_path in files:
-        move_to_processed(orders_path)
+    if not files:
+        print("Нових файлів немає")
+    else:
+        for orders_path in files:
+            summary = summarize_file(orders_path)
+            date = orders_path.stem.split("_")[-1]
+            report[date] = summary
+            print(f"Date: {date}, orders_cnt: {summary['orders_cnt']}, total_amount: {summary['total_amount']:.2f}")
+        save_report(report, report_path)
+        for orders_path in files:
+            move_to_processed(orders_path)
+
+if __name__ == "__main__":
+    main()
